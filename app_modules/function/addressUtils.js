@@ -1,11 +1,10 @@
-let web3 = require('web3');
+let { isAddress } = require('web3').utils;
 
 // ====== Address Checksum =========================
 let isValidAddress = function (address){
 	return new Promise((resolve, reject)=>{
 		if( address && 
-			web3.utils.isAddress( address ) && 
-			web3.utils.checkAddressChecksum (address ) ){
+			isAddress(address, true)){
 			resolve();
 		} else {
 			reject( new Error("Address is not Verified") );
