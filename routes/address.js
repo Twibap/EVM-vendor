@@ -4,7 +4,7 @@ let router = express.Router();
 let addressUtils = require('../app_modules/function/addressUtils');
 
 router.get('/toChecksum/:address', (request, response)=>{
-	let checksumAddress = web3.utils.toChecksumAddress(request.params.address);
+	let checksumAddress = require('web3').utils.toChecksumAddress(request.params.address);
 	console.log(checksumAddress);
 	response.json( checksumAddress );
 });

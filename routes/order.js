@@ -9,22 +9,21 @@ const colors = require('../app_modules/log/colors');
 
 /* ====== Web3.js Setting ==================== */
 const fs = require("fs");
-const Web3 = require("web3");
-console.log(Web3.version);
+const { Web3 } = require("web3");
 
 // WebsocketProvider를 사용하는 경우 Promise를 사용할 수 없다.
 // onmessage()에서 모두 처리해야함.
 let web3Provider = "https://ropsten.infura.io/v3/"+Confidential.INFURA_PROJECT_ID;
-let web3 = new Web3( Web3.givenProvider || web3Provider );
+let web3 = new Web3(web3Provider);
 
 let source = fs.readFileSync("Vendor.json");
 let abi = JSON.parse( source ).abi;
 
-let contract = new web3.eth.Contract(abi, '0x3B2fbeAEA307cFDA5906650d26c6de1fF50E8ebE');
-contract.options.from = web3.eth.accounts[0];
-
 // Address Object 
 let contract_manager = web3.eth.accounts.privateKeyToAccount( Confidential.PRIVATE_KEY );
+
+let contract = new web3.eth.Contract(abi, '0x3B2fbeAEA307cFDA5906650d26c6de1fF50E8ebE');
+contract.options.from = contract_manager.address;
 
 //console.log( contract );
 console.log( contract_manager );
@@ -82,7 +81,7 @@ router.post('/askN', (request, response)=>{
 	// TODO 2차. Contract 잔고와 채굴되지 않은 Tx까지 합산해서 주문 처리 
 		.then(( contractBalance )=>{
 			console.log("Balance - "+web3.utils.fromWei(contractBalance));
-			if (contractBalance === 0){
+			if (contractBalance === 0n){
 				throw "Ethereum is Empty";
 			}
 
